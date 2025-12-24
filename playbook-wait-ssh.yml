@@ -1,0 +1,9 @@
+- hosts: docker_nodes
+  gather_facts: false
+  tasks:
+    - name: Wait for SSH
+      wait_for_connection:
+        delay: 5
+        timeout: 30
+
+# No need for host or port — Ansible uses inventory values

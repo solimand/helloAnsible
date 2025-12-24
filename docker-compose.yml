@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  node1:
+    build: .
+    container_name: node1
+    ports:
+      - "2222:22"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  node2:
+    build: .
+    container_name: node2
+    ports:
+      - "2223:22"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  node3:
+    build: .
+    container_name: node3
+    ports:
+      - "2224:22"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
